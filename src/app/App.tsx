@@ -3,6 +3,11 @@ import avatarUrl from "../assets/images/my-avatar.png";
 import project1 from "../assets/images/traffic.jpg";
 import project2 from "../assets/images/5theway.jpg";
 import project3 from "../assets/images/calo.jpg";
+import resumePreview from "../assets/images/resume-preview.png";
+import resumeBA from "../assets/images/resume-ba.png";
+import resumeBackend from "../assets/images/resume-backend.png";
+import resumeUIUX from "../assets/images/resume-uiux.png";
+
 
 
 const blogImg1 = "https://images.unsplash.com/photo-1728598909887-2d983a8889b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3ZWIlMjBkZXNpZ24lMjBtb2Rlcm4lMjB3b3Jrc3BhY2V8ZW58MXx8fHwxNzc3MTEyODY2fDA&ixlib=rb-4.1.0&q=80&w=1080";
@@ -19,6 +24,7 @@ const navItems = [
   { label: "Bài Viết", href: "#blog" },
   { label: "Cửa Hàng", href: "#shop" },
   { label: "Liên Lạc", href: "#contact" },
+  { label: "Xem CV", href: "#resume" },
 ];
 
 const services = [
@@ -146,6 +152,27 @@ const tagColors: Record<string, string> = {
   "Business Analytics": "bg-teal-100 text-teal-600",
 };
 
+const resumePositions = [
+  {
+    id: "ba",
+    title: "Business Analytics",
+    img: resumeBA,
+    summary: "Với niềm đam mê xây dựng hệ thống bền vững và hiệu năng cao, tôi tập trung vào việc thiết kế API sạch, tối ưu cơ sở dữ liệu và triển khai các giải pháp backend bảo mật. Thành thạo .NET, Java và Node.js, tôi luôn nỗ lực để code không chỉ chạy được mà còn phải dễ bảo trì và mở rộng. Tôi tin rằng một backend tốt là nền tảng vững chắc cho mọi trải nghiệm người dùng tuyệt vời.",
+  },
+  {
+    id: "backend",
+    title: "Backend Developer",
+    img: resumeBackend,
+    summary: "Với niềm đam mê xây dựng hệ thống bền vững và hiệu năng cao, tôi tập trung vào việc thiết kế API sạch, tối ưu cơ sở dữ liệu và triển khai các giải pháp backend bảo mật. Thành thạo .NET, Java và Node.js, tôi luôn nỗ lực để code không chỉ chạy được mà còn phải dễ bảo trì và mở rộng. Tôi tin rằng một backend tốt là nền tảng vững chắc cho mọi trải nghiệm người dùng tuyệt vời.",
+  },
+  {
+    id: "uiux",
+    title: "UI/UX Designer",
+    img: resumeUIUX,
+    summary: "Tôi tin rằng thiết kế không chỉ là về thẩm mỹ mà còn là về cảm xúc và sự tiện dụng. Bằng cách kết hợp tư duy phân tích của một developer with sự nhạy bén nghệ thuật, tôi tạo ra những giao diện không chỉ bắt mắt mà còn mang lại trải nghiệm người dùng mượt mà, tối ưu. Mỗi pixel đều được cân nhắc kỹ lưỡng để phục vụ mục tiêu cuối cùng: sự hài lòng của người dùng.",
+  },
+];
+
 function SkillBar({ name, level, color }: { name: string; level: number; color: string }) {
   const [width, setWidth] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
@@ -198,6 +225,7 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", service: "", message: "" });
+  const [activePosition, setActivePosition] = useState("ba");
 
   const handleSendEmail = () => {
     const subject = encodeURIComponent(`Liên hệ từ Portfolio: ${formData.service || "Dự án mới"}`);
@@ -220,9 +248,8 @@ export default function App() {
     <div className="min-h-screen bg-white text-gray-900 font-sans overflow-x-hidden">
       {/* ── NAVBAR ── */}
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? "bg-white/90 backdrop-blur-lg shadow-sm border-b border-gray-100" : "bg-transparent"
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-white/90 backdrop-blur-lg shadow-sm border-b border-gray-100" : "bg-transparent"
+          }`}
       >
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           {/* Logo */}
@@ -243,7 +270,7 @@ export default function App() {
               </button>
             ))}
             <button
-              onClick={() => scrollTo("#cv")}
+              onClick={() => scrollTo("#resume")}
               className="ml-3 px-5 py-2 rounded-lg bg-gray-900 text-white text-sm hover:bg-indigo-600 transition-colors duration-200"
             >
               Xem CV →
@@ -378,7 +405,7 @@ export default function App() {
 
           {/* Avatar */}
           <div className="relative flex justify-center md:justify-end">
-            <div 
+            <div
               className="relative group cursor-pointer"
               onMouseMove={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect();
@@ -525,7 +552,7 @@ export default function App() {
                     {p.title}
                   </h3>
                   <p className="text-gray-500 text-sm" style={{ lineHeight: 1.7 }}>{p.desc}</p>
-                  
+
                 </div>
               </a>
             ))}
@@ -625,10 +652,9 @@ export default function App() {
             {[
               { name: "Portfolio Template", price: "Miễn phí", tag: "🎁", desc: "Template portfolio cá nhân đẹp, hiện đại dùng React + Tailwind.", color: "from-indigo-50 to-violet-50", border: "border-indigo-100" },
               { name: "UI Component Kit", price: "199.000đ", tag: "⭐", desc: "Bộ 120+ component Figma chuẩn design system, dễ customize.", color: "from-pink-50 to-rose-50", border: "border-pink-100" },
-              { name: "SEO Checklist", price: "49.000đ", tag: "🚀", desc: "Checklist SEO đầy đủ cho developer & marketer tối ưu web.", color: "from-emerald-50 to-teal-50", border: "border-emerald-100" },
+              { name: "SEO Checklist", price: "49.000đ", tag: "🚀", desc: "Checklist SEO đầy đủ for developer & marketer tối ưu web.", color: "from-emerald-50 to-teal-50", border: "border-emerald-100" },
             ].map((item, i) => (
               <div key={i} className={`rounded-2xl bg-gradient-to-br ${item.color} p-6 border ${item.border} text-left hover:shadow-md transition-all duration-200 hover:-translate-y-1 cursor-pointer group`}>
-                {/* <span className="text-3xl mb-4 block">{item.tag}</span> */}
                 <h3 className="text-gray-800 mb-2" style={{ fontWeight: 600 }}>{item.name}</h3>
                 <p className="text-gray-500 text-sm mb-4" style={{ lineHeight: 1.7 }}>{item.desc}</p>
                 <div className="flex items-center justify-between">
@@ -639,6 +665,118 @@ export default function App() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── RESUME ── */}
+      <section id="resume" className="py-24 bg-white relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-1/4 right-0 w-96 h-96 bg-indigo-50/50 rounded-full blur-3xl" />
+          <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-pink-50/50 rounded-full blur-3xl" />
+        </div>
+
+        <div className="max-w-6xl mx-auto px-6 relative">
+          <div className="text-center mb-16">
+            <span className="text-indigo-500 text-xs tracking-widest uppercase mb-3 block">Resume</span>
+            <h2 className="text-gray-900 mb-4" style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 700, letterSpacing: "-0.02em" }}>
+              CV của tôi
+            </h2>
+            <p className="text-gray-500 max-w-lg mx-auto" style={{ lineHeight: 1.8 }}>
+              Cùng xem CV cho các vị trí của tôi. Nếu thích bạn có thể xuất nó ở định dạng PDF.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12 items-start">
+            {/* Left: CV Preview */}
+            <div className="relative group">
+              <div className="absolute inset-0 bg-indigo-500/10 blur-2xl rounded-3xl group-hover:bg-indigo-500/20 transition-all duration-500" />
+              <div className="relative bg-white p-4 rounded-2xl border border-gray-100 shadow-xl overflow-hidden group-hover:shadow-2xl transition-all duration-500">
+                <img
+                  src={resumePositions.find(p => p.id === activePosition)?.img || resumePreview}
+                  alt="Resume Preview"
+                  key={activePosition}
+                  className="w-full h-auto rounded-lg shadow-sm border border-gray-50 group-hover:scale-[1.02] transition-transform duration-700 animate-in fade-in zoom-in-95"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent pointer-events-none" />
+
+                {/* Badge Overlay */}
+                <div className="absolute top-8 right-8">
+                  <div className="bg-white/90 backdrop-blur-md px-4 py-2 rounded-full shadow-lg border border-white/20 flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="text-xs font-semibold text-gray-800 uppercase tracking-wider">Preview</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Selection & Summary */}
+            <div className="flex flex-col gap-8">
+              {/* Position Selector */}
+              <div className="bg-gray-50/50 p-2 rounded-2xl border border-gray-100 flex flex-wrap gap-2">
+                {resumePositions.map((pos) => (
+                  <button
+                    key={pos.id}
+                    onClick={() => setActivePosition(pos.id)}
+                    className={`flex-1 min-w-[140px] px-6 py-3.5 rounded-xl text-sm font-semibold transition-all duration-300 ${activePosition === pos.id
+                      ? "bg-white text-indigo-600 shadow-md border-indigo-100 scale-105"
+                      : "text-gray-500 hover:text-gray-800 hover:bg-white/50"
+                      }`}
+                  >
+                    {pos.title}
+                  </button>
+                ))}
+              </div>
+
+              {/* Summary Box */}
+              <div className="bg-indigo-50/30 backdrop-blur-sm rounded-3xl p-8 border border-indigo-100/50 relative group">
+                <div className="absolute -top-3 left-8 bg-white border border-indigo-100 px-4 py-1 rounded-full text-xs font-bold text-indigo-500 shadow-sm">
+                  Tóm tắt ngắn
+                </div>
+                <p className="text-gray-700 leading-relaxed text-lg italic">
+                  "{resumePositions.find(p => p.id === activePosition)?.summary}"
+                </p>
+                <div className="mt-6 flex items-center gap-3">
+                  <div className="w-10 h-1 h-px bg-indigo-200" />
+                  <span className="text-xs text-indigo-400 font-medium tracking-widest uppercase"></span>
+                </div>
+              </div>
+
+              {/* Export Actions */}
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="bg-orange-50/50 p-4 rounded-2xl border border-orange-100 flex items-center justify-between group">
+                  <span className="text-sm font-semibold text-orange-700">Định dạng PDF</span>
+                  <button
+                    onClick={() => alert("Đang chuẩn bị bản xuất PDF...")}
+                    className="px-6 py-2.5 bg-orange-500 text-white rounded-xl text-xs font-bold hover:bg-orange-600 hover:shadow-lg hover:shadow-orange-200 transition-all duration-300 transform active:scale-95"
+                  >
+                    Xuất
+                  </button>
+                </div>
+
+                <div className="bg-indigo-50/50 p-4 rounded-2xl border border-indigo-100 flex items-center justify-between group">
+                  <span className="text-sm font-semibold text-indigo-700">Bản in (A4)</span>
+                  <button
+                    onClick={() => window.print()}
+                    className="px-6 py-2.5 bg-indigo-500 text-white rounded-xl text-xs font-bold hover:bg-indigo-600 hover:shadow-lg hover:shadow-indigo-200 transition-all duration-300 transform active:scale-95"
+                  >
+                    Xem & In
+                  </button>
+                </div>
+              </div>
+
+              {/* Footer Tip */}
+              {/* <div className="flex items-start gap-3 px-2">
+                <div className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="text-emerald-600">
+                    <path d="M20 6L9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+                <p className="text-xs text-gray-400 leading-relaxed">
+                  Tất cả các bản CV đều được tối ưu hóa cho hệ thống ATS và có đầy đủ thông tin về các dự án thực tế tôi đã thực hiện.
+                </p>
+              </div> */}
+            </div>
           </div>
         </div>
       </section>
@@ -683,7 +821,7 @@ export default function App() {
             </div>
             <div className="mb-4">
               <label className="text-gray-400 text-xs block mb-1.5">Chủ đề quan tâm</label>
-              <select 
+              <select
                 value={formData.service}
                 onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                 className="w-full bg-white/10 text-gray-300 rounded-xl px-4 py-3 text-sm border border-white/10 focus:border-indigo-500 focus:outline-none transition-colors"
@@ -708,9 +846,9 @@ export default function App() {
                 className="w-full bg-white/10 text-white placeholder-gray-600 rounded-xl px-4 py-3 text-sm border border-white/10 focus:border-indigo-500 focus:outline-none transition-colors resize-none"
               />
             </div>
-            <button 
+            <button
               onClick={handleSendEmail}
-              className="w-full py-3.5 bg-gradient-to-r from-indigo-500 to-violet-600 text-white rounded-xl text-sm hover:from-indigo-600 hover:to-violet-700 transition-all duration-200 flex items-center justify-center gap-2" 
+              className="w-full py-3.5 bg-gradient-to-r from-indigo-500 to-violet-600 text-white rounded-xl text-sm hover:from-indigo-600 hover:to-violet-700 transition-all duration-200 flex items-center justify-center gap-2"
               style={{ fontWeight: 500 }}
             >
               Gửi tin nhắn
